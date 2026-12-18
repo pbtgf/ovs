@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Организации Твери и области · Навигатор помощи</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="container nav">
+    <a href="index.html" class="logo"><span class="logo-mark">🧭</span><span>Навигатор помощи</span></a>
+    <button class="burger" aria-label="Меню">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="care.html">Уход</a>
+      <a href="needs.html">Потребности</a>
+      <a href="organizations.html" class="active">Организации</a>
+      <a href="benefits.html">Льготы</a>
+      <a href="stories.html">Истории</a>
+      <a href="charity.html">Благотворительность</a>
+      <a href="faq.html">Вопросы</a>
+      <a href="video.html">Видео</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / Организации</div>
+    <h1>Организации Твери и Тверской области</h1>
+    <p>Реальные адреса, телефоны и описание помощи: государственные центры, реабилитационные учреждения и НКО, которые работают с семьями детей с ОВЗ в регионе.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="filters" data-target="#orgGrid">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="rehab">Реабилитация</button>
+      <button class="filter-btn" data-filter="psy">Психолого-педагогическая помощь</button>
+      <button class="filter-btn" data-filter="nko">НКО и фонды</button>
+      <button class="filter-btn" data-filter="social">Соцзащита и поддержка</button>
+    </div>
+
+    <div class="cards cols-2" id="orgGrid">
+
+      <article class="card" data-cat="rehab">
+        <span class="tag">Реабилитация</span>
+        <h3>ГБУ «Реабилитационный центр для детей и подростков с ОВЗ» г. Твери</h3>
+        <p><b>Адрес:</b> 170003, г. Тверь, Петербургское шоссе, д. 48<br>
+        <b>Телефон:</b> 8 (4822) 55-25-51<br>
+        <b>Помощь:</b> служба ранней помощи, реабилитация детей с ОВЗ, консультации специалистов, занятия с логопедом и психологом.</p>
+      </article>
+
+      <article class="card" data-cat="rehab">
+        <span class="tag">Реабилитация</span>
+        <h3>ГБУ «Реабилитационный центр» г. Торжок</h3>
+        <p><b>Адрес:</b> 172008, Тверская область, г. Торжок, ул. Мира, д. 106<br>
+        <b>Телефон:</b> 8 (48251) 9-21-41<br>
+        <b>Помощь:</b> служба ранней помощи, реабилитация детей и подростков с ограниченными возможностями.</p>
+      </article>
+
+      <article class="card" data-cat="rehab">
+        <span class="tag">Реабилитация</span>
+        <h3>ГБУ «Реабилитационный центр» г. Вышний Волочёк</h3>
+        <p><b>Адрес:</b> 171163, Тверская область, г. Вышний Волочёк, ул. Северная, д. 5/49<br>
+        <b>Телефон:</b> 8 (48233) 5-89-04<br>
+        <b>Помощь:</b> служба ранней помощи, реабилитация детей с ОВЗ.</p>
+      </article>
+
+      <article class="card" data-cat="psy">
+        <span class="tag accent">Психолого-педагогическая помощь</span>
+        <h3>ГКУ «Тверской областной центр психолого-педагогической, медицинской и социальной помощи»</h3>
+        <p><b>Адрес:</b> г. Тверь, ул. Орджоникидзе, д. 49Д<br>
+        <b>Телефон:</b> 8 (4822) 50-76-29<br>
+        <b>Помощь:</b> консультации психолога, логопеда, дефектолога, помощь в определении образовательного маршрута, сопровождение семей.</p>
+      </article>
+
+      <article class="card" data-cat="psy">
+        <span class="tag accent">Психолого-педагогическая помощь</span>
+        <h3>ГКУ «Осташковский детский центр»</h3>
+        <p><b>Адрес:</b> г. Осташков, ул. Строителей, 12<br>
+        <b>Телефоны:</b> 8 (48235) 5-34-67, 8 (48235) 5-37-64<br>
+        <b>Помощь:</b> психолого-педагогическая, медицинская и социальная помощь детям и подросткам.</p>
+      </article>
+
+      <article class="card" data-cat="social">
+        <span class="tag">Соцзащита и поддержка</span>
+        <h3>ГБУ «Тверской областной Центр социальной помощи семье и детям» («Семья»)</h3>
+        <p><b>Адрес:</b> г. Тверь, пр-т Чайковского, 26<br>
+        <b>Телефон:</b> 8 (4822) 45-37-1<br>
+        <b>Помощь:</b> бесплатная психологическая помощь взрослым и детям, консультирование семей в трудной ситуации.</p>
+      </article>
+
+      <article class="card" data-cat="social">
+        <span class="tag">Соцзащита и поддержка</span>
+        <h3>ГКУЗ Тверской области «Дом ребёнка «Теремок»</h3>
+        <p><b>Адрес:</b> 170037, г. Тверь, проспект Победы, д. 80<br>
+        <b>Телефон:</b> 8 (4822) 32-79-60<br>
+        <b>Помощь:</b> служба ранней помощи, сопровождение семей с детьми раннего возраста.</p>
+      </article>
+
+      <article class="card" data-cat="nko">
+        <span class="tag">НКО и фонды</span>
+        <h3>Тверской благотворительный фонд «Мама»</h3>
+        <p><b>Адрес:</b> г. Тверь (деятельность также на базе Центра образования № 56)<br>
+        <b>Соцсети:</b> vk.com/bfmama<br>
+        <b>Помощь:</b> поддержка семей с детьми с неврологическими заболеваниями, ментальными нарушениями и нарушениями опорно-двигательного аппарата. Проект «5 смена» — бесплатный отдых и реабилитация в лагере «Романтик», «Адаптивный квадратлон» — занятия плаванием, адаптивной физкультурой, роликами и горными лыжами.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Как обращаться</span>
+      <h2>Короткий алгоритм</h2>
+    </div>
+    <div class="benefit-row">
+      <div class="b-title">1. Уточните запрос</div>
+      <p>Сформулируйте, что именно нужно: консультация, реабилитация, лекарства, документы, психологическая помощь.</p>
+    </div>
+    <div class="benefit-row">
+      <div class="b-title">2. Подготовьте документы</div>
+      <p>Справка об инвалидности, ИПРА, паспорт родителя, свидетельство о рождении, медицинские выписки.</p>
+    </div>
+    <div class="benefit-row">
+      <div class="b-title">3. Позвоните и уточните условия</div>
+      <p>Уточните, бесплатна ли услуга, какие сроки ожидания и какие документы нужны дополнительно.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div><b>Навигатор помощи семье с ребёнком с ОВЗ · Тверь</b><br>Учебный проект · 2025</div>
+    <div><a href="benefits.html">Льготы и права →</a> · <a href="faq.html">Частые вопросы →</a></div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
