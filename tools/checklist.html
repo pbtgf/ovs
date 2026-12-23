@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Персональный чек-лист · Навигатор помощи · Тверь</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .cl-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+    @media(min-width:760px){.cl-grid{grid-template-columns:1fr 1fr}}
+    .cl-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;
+             background:#fff;border:2px solid #1b2a41;cursor:pointer;box-shadow:3px 3px 0 #ffd166}
+    .cl-item:nth-child(even){box-shadow:3px 3px 0 #a8d5ff}
+    .cl-item input{width:20px;height:20px;accent-color:#e07a5f;margin-top:2px;flex:0 0 auto}
+    .cl-item b{display:block;font-size:.95rem}
+    .cl-item span{display:block;color:#5b6b82;font-size:.82rem;line-height:1.35}
+    .cl-result{margin-top:18px}
+    .cl-block{background:#fff;border:2px solid #1b2a41;border-radius:16px;padding:16px 18px;
+              margin-bottom:12px;box-shadow:4px 4px 0 #ffd166}
+    .cl-block h4{margin:0 0 8px;color:#2f5d8a}
+    .cl-block ul{margin:0 0 10px 18px;color:#2c3a4d}
+    .cl-block li{margin:4px 0}
+    .cl-contact{background:#fff8e1;border:2px dashed #2f5d8a;border-radius:12px;padding:10px 12px;
+                font-size:.9rem;color:#2c3a4d}
+    .cl-contact b{color:#1b2a41}
+  </style>
+</head>
+<body class="kids kids-needs">
+<header class="site">
+  <div class="container nav">
+    <a href="../index.html" class="logo"><span class="logo-mark">🧭</span><span>Навигатор помощи</span></a>
+    <button class="burger" aria-label="Меню">☰</button>
+    <nav class="nav-links">
+      <a href="../index.html">Главная</a>
+      <a href="../care.html">Уход</a>
+      <a href="../needs.html">Потребности</a>
+      <a href="../organizations.html">Организации</a>
+      <a href="../benefits.html">Льготы</a>
+      <a href="../stories.html">Истории</a>
+      <a href="../charity.html">Благотворительность</a>
+      <a href="../faq.html">Вопросы</a>
+      <a href="../game.html">Игра</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="doodle d1">📝</span>
+  <span class="doodle d2">💡</span>
+  <span class="doodle d3">🌟</span>
+  <div class="container">
+    <div class="breadcrumbs"><a href="../index.html">Главная</a> / Чек-лист</div>
+    <h1>Персональный чек-лист</h1>
+    <p>Отметьте, что сейчас нужно вашей семье. Мы соберём памятку: какие вопросы решать первыми и куда обратиться в Твери и области.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="checklist">
+      <h3>Что актуально для вашей семьи?</h3>
+      <div class="cl-grid" id="items"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn btn-primary" onclick="build()">Собрать памятку</button>
+        <button class="btn btn-ghost" onclick="window.print()">Распечатать</button>
+        <button class="btn btn-ghost" onclick="resetAll()">Сбросить</button>
+      </div>
+      <div id="result" class="cl-result" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div><b>Навигатор помощи семье с ребёнком с ОВЗ · Тверь</b><br>Учебный проект · 2025</div>
+    <div><a href="../organizations.html">Организации →</a></div>
+  </div>
+</footer>
+
+<script>
+const ITEMS = [
+  {id:"med", title:"Медицина и обследования", desc:"Врачи, МРТ, реабилитация, лекарства",
+   steps:["Записаться к профильному специалисту","Уточнить, какие обследования положены бесплатно","Собрать выписки и заключения в одну папку"],
+   where:"Поликлиника по месту жительства; региональный минздрав",
+   contacts:[
+     {name:"ГБУ «Реабилитационный центр для детей и подростков с ОВЗ» г. Твери", addr:"170003, г. Тверь, Петербургское шоссе, д. 48", phone:"8 (4822) 55-25-51"},
+     {name:"ГКУЗ Тверской области «Дом ребёнка „Теремок“»", addr:"170037, г. Тверь, проспект Победы, д. 80", phone:"8 (4822) 32-79-60"}
+   ]},
+  {id:"invalid", title:"Инвалидность и льготы", desc:"МСЭ, выплаты, льготы, санаторий",
+   steps:["Собрать документы на МСЭ","Уточнить региональные выплаты","Проверить льготы на лекарства и проезд"],
+   where:"МФЦ, бюро МСЭ, соцзащита",
+   contacts:[
+     {name:"МФЦ Тверской области (единый контакт-центр)", addr:"г. Тверь, ул. Трёхсвятская, д. 28 (центральный офис)", phone:"8 (4822) 34-00-00"},
+     {name:"ФКУ «Главное бюро МСЭ по Тверской области»", addr:"г. Тверь, ул. Склизкова, д. 102", phone:"8 (4822) 42-88-80"}
+   ]},
+  {id:"edu", title:"Образование", desc:"Школа, коррекционные классы, ПМПК",
+   steps:["Пройти ПМПК","Выбрать школу или форму обучения","Обсудить адаптированную программу"],
+   where:"ПМПК, школа, управление образования",
+   contacts:[
+     {name:"ГКУ «Тверской областной центр психолого-педагогической, медицинской и социальной помощи»", addr:"г. Тверь, ул. Орджоникидзе, д. 49Д", phone:"8 (4822) 50-76-29"},
+     {name:"ГКУ «Осташковский детский центр»", addr:"г. Осташков, ул. Строителей, 12", phone:"8 (48235) 5-34-67"}
+   ]},
+  {id:"psy", title:"Психологическая помощь", desc:"Поддержка ребёнка и родителей",
+   steps:["Найти психолога с опытом работы с ОВЗ","Уточнить бесплатные консультации","Записаться на встречу"],
+   where:"Центры психолого-педагогической помощи, НКО",
+   contacts:[
+     {name:"ГБУ «Тверской областной Центр социальной помощи семье и детям» («Семья»)", addr:"г. Тверь, пр-т Чайковского, 26", phone:"8 (4822) 45-37-10"},
+     {name:"ГКУ «Тверской областной центр психолого-педагогической, медицинской и социальной помощи»", addr:"г. Тверь, ул. Орджоникидзе, д. 49Д", phone:"8 (4822) 50-76-29"}
+   ]},
+  {id:"law", title:"Юридическая помощь", desc:"Права, отказы, жалобы",
+   steps:["Сформулировать ситуацию письменно","Найти юриста или НКО","Подготовить копии документов"],
+   where:"НКО, юридические клиники, уполномоченный по правам ребёнка",
+   contacts:[
+     {name:"Уполномоченный по правам ребёнка в Тверской области", addr:"г. Тверь, ул. Советская, д. 23", phone:"8 (4822) 34-43-12"},
+     {name:"Тверской благотворительный фонд «Мама»", addr:"г. Тверь (деятельность на базе Центра образования № 56), vk.com/bfmama", phone:"—"}
+   ]},
+  {id:"soc", title:"Социальное сопровождение", desc:"Помощь на дому, транспорт, быт",
+   steps:["Уточнить услуги соцзащиты","Оформить сопровождение","Договориться о транспорте"],
+   where:"Соцзащита, комплексные центры",
+   contacts:[
+     {name:"Министерство социальной защиты населения Тверской области", addr:"г. Тверь, ул. Вагжанова, д. 7", phone:"8 (4822) 34-16-52"},
+     {name:"ГБУ «Тверской областной Центр социальной помощи семье и детям» («Семья»)", addr:"г. Тверь, пр-т Чайковского, 26", phone:"8 (4822) 45-37-10"}
+   ]},
+  {id:"nko", title:"Сообщество и НКО", desc:"Родительские группы, фонды, взаимопомощь",
+   steps:["Найти местные НКО","Вступить в родительский чат","Спросить, куда идти дальше"],
+   where:"Тверские НКО и сообщества родителей",
+   contacts:[
+     {name:"Тверской благотворительный фонд «Мама»", addr:"г. Тверь, vk.com/bfmama", phone:"—"},
+     {name:"ГБУ «Реабилитационный центр» г. Торжок", addr:"172008, Тверская область, г. Торжок, ул. Мира, д. 106", phone:"8 (48251) 9-21-41"}
+   ]},
+  {id:"fin", title:"Финансы и сборы", desc:"Выплаты, сборы, помощь фондов",
+   steps:["Проверить положенные выплаты","Уточнить условия сборов","Сохранить чеки и документы"],
+   where:"Соцзащита, фонды, НКО",
+   contacts:[
+     {name:"Министерство социальной защиты населения Тверской области", addr:"г. Тверь, ул. Вагжанова, д. 7", phone:"8 (4822) 34-16-52"},
+     {name:"Отделение СФР по Тверской области", addr:"г. Тверь, ул. Вагжанова, д. 9", phone:"8-800-100-00-01"}
+   ]}
+];
+
+const box = document.getElementById('items');
+ITEMS.forEach(it=>{
+  const l = document.createElement('label');
+  l.className = 'cl-item';
+  l.innerHTML = `<input type="checkbox" value="${it.id}"><span><b>${it.title}</b><span>${it.desc}</span></span>`;
+  box.appendChild(l);
+});
+
+function build(){
+  const checked = [...document.querySelectorAll('#items input:checked')].map(i=>i.value);
+  const res = document.getElementById('result');
+  if(!checked.length){
+    res.style.display='block';
+    res.innerHTML = `<div class="cl-block"><h4>Пока ничего не отмечено</h4><p>Выберите хотя бы один пункт — и мы соберём памятку.</p></div>`;
+    return;
+  }
+  const blocks = ITEMS.filter(it=>checked.includes(it.id)).map(it=>`
+    <div class="cl-block">
+      <h4>${it.title}</h4>
+      <ul>${it.steps.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="cl-contact">
+        <b>Куда обратиться:</b> ${it.where}<br>
+        ${it.contacts.map(c=>`<b>${c.name}</b><br>${c.addr}<br>${c.phone !== '—' ? 'тел.: ' + c.phone : ''}`).join('<br><br>')}
+      </div>
+    </div>`).join('');
+  res.style.display='block';
+  res.innerHTML = `<h3 style="margin-bottom:10px">Ваша памятка</h3>
+    <p style="color:#5b6b82;font-size:.9rem;margin-bottom:12px">Отмечено разделов: ${checked.length}. Начните с первого — и двигайтесь по шагам.</p>
+    ${blocks}
+    <p style="color:#5b6b82;font-size:.88rem;margin-top:12px">Телефоны и адреса уточняйте перед визитом. Полный список — на странице <a href="../organizations.html">«Организации»</a>.</p>`;
+}
+function resetAll(){
+  document.querySelectorAll('#items input').forEach(i=>i.checked=false);
+  document.getElementById('result').style.display='none';
+}
+</script>
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Открытка поддержки · Навигатор помощи · Тверь</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .pc-controls{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:760px){.pc-controls{grid-template-columns:1fr 1fr}}
+    .pc-controls label{font-weight:800;display:block;margin-bottom:6px}
+    .pc-controls textarea,.pc-controls input,.pc-controls select{width:100%;padding:12px;border-radius:12px;
+      border:2px solid #1b2a41;font-family:inherit;font-size:15px;background:#fff}
+    .pc-controls textarea{min-height:100px;resize:vertical}
+    .pc-themes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    #postcard{position:relative;border-radius:20px;padding:28px;color:#fff;overflow:hidden;
+      box-shadow:var(--shadow);min-height:280px}
+    #postcard .deco{position:absolute;border-radius:50%;opacity:.25}
+    #postcard .d1{width:220px;height:220px;right:-70px;top:-70px;background:#ffd166}
+    #postcard .d2{width:160px;height:160px;left:-50px;bottom:-50px;background:#a8d5ff}
+    #postcard .content{position:relative;z-index:1}
+    #postcard .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:800}
+    #postcard h2{font-size:26px;margin:10px 0 14px;line-height:1.2}
+    #postcard p{font-size:16px;line-height:1.55;margin:0 0 12px}
+    #postcard .sign{font-size:14px;opacity:.9}
+    #postcard .site{font-size:11px;opacity:.8;margin-top:18px}
+  </style>
+</head>
+<body class="kids kids-stories">
+<header class="site">
+  <div class="container nav">
+    <a href="../index.html" class="logo"><span class="logo-mark">🧭</span><span>Навигатор помощи</span></a>
+    <button class="burger" aria-label="Меню">☰</button>
+    <nav class="nav-links">
+      <a href="../index.html">Главная</a>
+      <a href="../care.html">Уход</a>
+      <a href="../needs.html">Потребности</a>
+      <a href="../organizations.html">Организации</a>
+      <a href="../benefits.html">Льготы</a>
+      <a href="../stories.html">Истории</a>
+      <a href="../charity.html">Благотворительность</a>
+      <a href="../faq.html">Вопросы</a>
+      <a href="../game.html">Игра</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="doodle d1">💌</span>
+  <span class="doodle d2">💛</span>
+  <span class="doodle d3">🌈</span>
+  <div class="container">
+    <div class="breadcrumbs"><a href="../index.html">Главная</a> / Открытка поддержки</div>
+    <h1>Открытка поддержки</h1>
+    <p>Выберите тему, напишите пару слов — и скачайте открытку. Или нажмите «Другое пожелание» — текст сгенерируется сам.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="cards cols-2">
+      <article class="card">
+        <div class="pc-controls">
+          <div>
+            <label>Тема</label>
+            <div class="pc-themes" id="themes"></div>
+          </div>
+          <div>
+            <label>Текст открытки</label>
+            <textarea id="text"></textarea>
+          </div>
+          <div>
+            <label>Подпись</label>
+            <input id="sign" type="text" placeholder="Например: твоя подруга">
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn btn-primary" onclick="randomWish()">Другое пожелание</button>
+          <button class="btn btn-ghost" onclick="window.print()">Распечатать</button>
+          <button class="btn btn-ghost" onclick="downloadPostcard()">Скачать PNG</button>
+        </div>
+      </article>
+
+      <article>
+        <div id="postcard">
+          <div class="deco d1"></div>
+          <div class="deco d2"></div>
+          <div class="content">
+            <div class="kicker">Открытка поддержки</div>
+            <h2 id="pc-title">Ты не одна</h2>
+            <p id="pc-text"></p>
+            <div class="sign" id="pc-sign">— с теплом</div>
+            <div class="site">pbtgf.github.io/ovs</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div><b>Навигатор помощи семье с ребёнком с ОВЗ · Тверь</b><br>Учебный проект · 2025</div>
+    <div><a href="../stories.html">Истории →</a></div>
+  </div>
+</footer>
+
+<script>
+const THEMES = [
+  {name:"Ты не одна", title:"Ты не одна", bg:["#2f5d8a","#e07a5f"]},
+  {name:"Спасибо", title:"Спасибо", bg:["#2a9d8f","#ffd166"]},
+  {name:"Сил и терпения", title:"Сил и терпения", bg:["#7c3aed","#e07a5f"]},
+  {name:"Ты справишься", title:"Ты справишься", bg:["#0f766e","#ffb3c1"]}
+];
+
+const WISHES = [
+  "Ты делаешь больше, чем кажется. Пусть рядом всегда будут люди, готовые помочь.",
+  "Ты не одна. Даже в самый трудный день найдётся тот, кто подставит плечо.",
+  "Спасибо за то, что ты рядом. Твоя поддержка важнее, чем ты думаешь.",
+  "Пусть хватает сил на главное и находятся люди, которые поймут без лишних слов.",
+  "Шаг за шагом. Не всё сразу. Ты уже делаешь огромное дело.",
+  "Твоя забота — это невидимый труд. Пусть его замечают и ценят.",
+  "Пусть сегодня будет хотя бы одна спокойная минута — и кто-то рядом.",
+  "Ты имеешь право на усталость. И право попросить помощь — тоже.",
+  "Пусть дорога будет понятнее, а люди вокруг — добрее.",
+  "Не всё зависит от тебя. Но то, что ты делаешь, — важно.",
+  "Пусть рядом найдётся человек, который скажет: «Я помогу».",
+  "Сил тебе. И пусть они приходят откуда не ждёшь.",
+  "Ты уже справляешься лучше, чем думаешь.",
+  "Пусть будет меньше очередей и больше понимания.",
+  "Обнимаю. Ты не одна — и это правда."
+];
+
+const SIGNS = ["с теплом", "твоя подруга", "тот, кто рядом", "с поддержкой", "от всей души"];
+
+let currentTheme = 0;
+const themesBox = document.getElementById('themes');
+THEMES.forEach((t,i)=>{
+  const b = document.createElement('button');
+  b.className = 'filter-btn' + (i===0?' active':'');
+  b.textContent = t.name;
+  b.onclick = ()=>{
+    currentTheme = i;
+    document.querySelectorAll('#themes .filter-btn').forEach((x,idx)=>x.classList.toggle('active', idx===i));
+    updateCard();
+  };
+  themesBox.appendChild(b);
+});
+
+function updateCard(){
+  const t = THEMES[currentTheme];
+  const text = document.getElementById('text').value || WISHES[currentTheme % WISHES.length];
+  document.getElementById('pc-title').textContent = t.title;
+  document.getElementById('pc-text').textContent = text;
+  document.getElementById('pc-sign').textContent = '— ' + (document.getElementById('sign').value || SIGNS[0]);
+  const pc = document.getElementById('postcard');
+  pc.style.background = `linear-gradient(135deg, ${t.bg[0]}, ${t.bg[1]})`;
+}
+
+function randomWish(){
+  const rnd = a => a[Math.floor(Math.random()*a.length)];
+  currentTheme = Math.floor(Math.random()*THEMES.length);
+  document.querySelectorAll('#themes .filter-btn').forEach((x,idx)=>x.classList.toggle('active', idx===currentTheme));
+  document.getElementById('text').value = rnd(WISHES);
+  document.getElementById('sign').value = rnd(SIGNS);
+  updateCard();
+}
+
+document.getElementById('text').addEventListener('input', updateCard);
+document.getElementById('sign').addEventListener('input', updateCard);
+
+document.getElementById('text').value = WISHES[0];
+updateCard();
+
+function downloadPostcard(){
+  const w = 680, h = 428, scale = 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = w*scale; canvas.height = h*scale;
+  const ctx = canvas.getContext('2d'); ctx.scale(scale, scale);
+  const t = THEMES[currentTheme];
+  const g = ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,t.bg[0]); g.addColorStop(1,t.bg[1]);
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = '#fff';
+  ctx.font = '600 14px Arial'; ctx.globalAlpha = .85;
+  ctx.fillText('ОТКРЫТКА ПОДДЕРЖКИ', 32, 48);
+  ctx.globalAlpha = 1; ctx.font = '700 34px Arial';
+  ctx.fillText(document.getElementById('pc-title').textContent, 32, 96);
+  ctx.font = '400 20px Arial';
+  wrapText(ctx, document.getElementById('pc-text').textContent, 32, 140, w-64, 28);
+  ctx.font = '600 16px Arial'; ctx.globalAlpha = .9;
+  ctx.fillText(document.getElementById('pc-sign').textContent, 32, h-34);
+  ctx.globalAlpha = 1;
+  const a = document.createElement('a');
+  a.download = 'otkrytka-podderzhki.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+  const words = text.split(' ');
+  let line = '', yy = y;
+  words.forEach(word=>{
+    const test = line + word + ' ';
+    if(ctx.measureText(test).width > maxWidth && line){
+      ctx.fillText(line, x, yy); line = word + ' '; yy += lineHeight;
+    } else { line = test; }
+  });
+  ctx.fillText(line, x, yy);
+}
+</script>
+<script src="../script.js"></script>
+</body>
+</html>

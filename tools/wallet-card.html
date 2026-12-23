@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карточка в кошелёк · Навигатор помощи · Тверь</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="kids kids-benefits">
+<header class="site">
+  <div class="container nav">
+    <a href="../index.html" class="logo"><span class="logo-mark">🧭</span><span>Навигатор помощи</span></a>
+    <button class="burger" aria-label="Меню">☰</button>
+    <nav class="nav-links">
+      <a href="../index.html">Главная</a>
+      <a href="../care.html">Уход</a>
+      <a href="../needs.html">Потребности</a>
+      <a href="../organizations.html">Организации</a>
+      <a href="../benefits.html">Льготы</a>
+      <a href="../stories.html">Истории</a>
+      <a href="../charity.html">Благотворительность</a>
+      <a href="../faq.html">Вопросы</a>
+      <a href="../game.html">Игра</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="doodle d1">💳</span>
+  <span class="doodle d2">📋</span>
+  <span class="doodle d3">✨</span>
+  <div class="container">
+    <div class="breadcrumbs"><a href="../index.html">Главная</a> / Карточка в кошелёк</div>
+    <h1>Карточка в кошелёк</h1>
+    <p>Компактная памятка с ключевыми правами. Распечатайте на плотной бумаге или сохраните как картинку — и носите с собой.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+      <button class="btn btn-primary" onclick="window.print()">Распечатать</button>
+      <button class="btn btn-ghost" onclick="downloadCard()">Скачать PNG</button>
+    </div>
+
+    <div id="card" style="width:340px;height:214px;border-radius:18px;padding:16px;background:linear-gradient(135deg,#2f5d8a,#e07a5f);color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)">
+      <div>
+        <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85">Навигатор помощи · Тверь</div>
+        <h2 style="font-size:18px;margin:4px 0 0">Права ребёнка с ОВЗ</h2>
+      </div>
+      <ul style="margin:0;padding-left:16px;font-size:11.5px;line-height:1.4">
+        <li>Приём у врача без очереди</li>
+        <li>Бесплатные лекарства по перечню</li>
+        <li>Бесплатное обследование и реабилитация</li>
+        <li>Санаторно-курортное лечение</li>
+        <li>Льготы на проезд и питание в школе</li>
+      </ul>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div style="font-size:10.5px;opacity:.9">pbtgf.github.io/ovs</div>
+        <img id="qr" alt="QR" style="width:62px;height:62px;background:#fff;border-radius:10px;padding:4px">
+      </div>
+    </div>
+
+    <p style="color:#5b6b82;font-size:.88rem;margin-top:16px">Карточка не заменяет официальные документы. Права и порядок оформления уточняйте в соцзащите, МФЦ или на сайте проекта.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div><b>Навигатор помощи семье с ребёнком с ОВЗ · Тверь</b><br>Учебный проект · 2025</div>
+    <div><a href="../benefits.html">Льготы и права →</a></div>
+  </div>
+</footer>
+
+<script>
+const QR_URL = "https://pbtgf.github.io/ovs/";
+document.getElementById('qr').src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(QR_URL);
+
+function downloadCard(){
+  const w = 680, h = 428, scale = 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = w*scale; canvas.height = h*scale;
+  const ctx = canvas.getContext('2d'); ctx.scale(scale, scale);
+  const g = ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,'#2f5d8a'); g.addColorStop(1,'#e07a5f');
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = '#fff';
+  ctx.font = '600 14px Arial'; ctx.globalAlpha = .85;
+  ctx.fillText('НАВИГАТОР ПОМОЩИ · ТВЕРЬ', 32, 48);
+  ctx.globalAlpha = 1; ctx.font = '700 30px Arial';
+  ctx.fillText('Права ребёнка с ОВЗ', 32, 92);
+  ctx.font = '400 18px Arial';
+  [
+    '•  Приём у врача без очереди',
+    '•  Бесплатные лекарства по перечню',
+    '•  Бесплатное обследование и реабилитация',
+    '•  Санаторно-курортное лечение',
+    '•  Льготы на проезд и питание в школе'
+  ].forEach((l,i)=>ctx.fillText(l, 32, 140 + i*30));
+  ctx.font = '600 15px Arial'; ctx.globalAlpha = .9;
+  ctx.fillText('pbtgf.github.io/ovs', 32, h-34); ctx.globalAlpha = 1;
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = ()=>{
+    ctx.fillStyle = '#fff'; ctx.fillRect(w-124, h-124, 92, 92);
+    ctx.drawImage(img, w-120, h-120, 84, 84);
+    const a = document.createElement('a');
+    a.download = 'karta-v-koshelek.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  };
+  img.src = document.getElementById('qr').src;
+}
+</script>
+<script src="../script.js"></script>
+</body>
+</html>

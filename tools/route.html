@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Маршрут от дома до услуги · Навигатор помощи · Тверь</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="kids kids-orgs">
+<header class="site">
+  <div class="container nav">
+    <a href="../index.html" class="logo"><span class="logo-mark">🧭</span><span>Навигатор помощи</span></a>
+    <button class="burger" aria-label="Меню">☰</button>
+    <nav class="nav-links">
+      <a href="../index.html">Главная</a>
+      <a href="../care.html">Уход</a>
+      <a href="../needs.html">Потребности</a>
+      <a href="../organizations.html">Организации</a>
+      <a href="../benefits.html">Льготы</a>
+      <a href="../stories.html">Истории</a>
+      <a href="../charity.html">Благотворительность</a>
+      <a href="../faq.html">Вопросы</a>
+      <a href="../game.html">Игра</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="doodle d1">🗺️</span>
+  <span class="doodle d2">📍</span>
+  <span class="doodle d3">🚌</span>
+  <div class="container">
+    <div class="breadcrumbs"><a href="../index.html">Главная</a> / Маршрут</div>
+    <h1>Маршрут от дома до услуги</h1>
+    <p>Выберите, что нужно получить — увидите шаги, что взять с собой, точный адрес и точки на карте Твери.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="cards cols-2">
+      <article class="card">
+        <label for="service" style="font-weight:800;display:block;margin-bottom:8px">Что нужно получить?</label>
+        <select id="service" onchange="renderService()" style="width:100%;padding:12px 14px;border-radius:12px;border:2px solid #1b2a41;font-size:15px;background:#fff"></select>
+        <ul id="steps" style="margin:14px 0 0 18px;color:#2c3a4d"></ul>
+        <div id="where" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff8e1;border:2px dashed #2f5d8a;font-size:.92rem;color:#2c3a4d"></div>
+      </article>
+      <article class="card">
+        <h3 style="margin-bottom:8px">Что взять с собой</h3>
+        <ul id="docs" style="margin:0 0 0 18px;color:#2c3a4d"></ul>
+        <p style="color:#5b6b82;font-size:.85rem;margin-top:10px">Точный перечень документов уточняйте в организации.</p>
+      </article>
+    </div>
+    <div id="map" style="height:440px;border-radius:var(--radius);border:3px solid #1b2a41;margin-top:18px;box-shadow:5px 5px 0 #ffd166"></div>
+    <p style="color:#5b6b82;font-size:.85rem;margin-top:10px">Карта схематичная: метки привязаны к адресам. Точные адреса и режим работы уточняйте на странице <a href="../organizations.html">«Организации»</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div><b>Навигатор помощи семье с ребёнком с ОВЗ · Тверь</b><br>Учебный проект · 2025</div>
+    <div><a href="../organizations.html">Организации →</a></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const SERVICES = [
+  {
+    id:"rehab", name:"Реабилитация (Тверь, Петербургское шоссе 48)",
+    steps:["Позвонить и уточнить запись","Взять справку об инвалидности и ИПРА","Пройти консультацию специалистов","Согласовать график занятий"],
+    where:"ГБУ «Реабилитационный центр для детей и подростков с ОВЗ» г. Твери",
+    addr:"170003, г. Тверь, Петербургское шоссе, д. 48",
+    phone:"8 (4822) 55-25-51",
+    docs:["Справка об инвалидности","ИПРА","Паспорт родителя","Свидетельство о рождении","Медицинские выписки"],
+    points:[[56.8556,35.8583]]
+  },
+  {
+    id:"psy", name:"Психолого-педагогическая помощь (Орджоникидзе 49Д)",
+    steps:["Записаться на консультацию","Подготовить заключения врачей","Пройти консультацию психолога/логопеда","Получить рекомендации"],
+    where:"ГКУ «Тверской областной центр психолого-педагогической, медицинской и социальной помощи»",
+    addr:"г. Тверь, ул. Орджоникидзе, д. 49Д",
+    phone:"8 (4822) 50-76-29",
+    docs:["Заключения врачей","Характеристика из школы/сада","Свидетельство о рождении","СНИЛС"],
+    points:[[56.8577,35.8877]]
+  },
+  {
+    id:"family", name:"Соцзащита и поддержка семьи (Чайковского 26)",
+    steps:["Позвонить и уточнить запись","Взять документы об инвалидности","Обсудить ситуацию со специалистом","Получить план поддержки"],
+    where:"ГБУ «Тверской областной Центр социальной помощи семье и детям» («Семья»)",
+    addr:"г. Тверь, пр-т Чайковского, 26",
+    phone:"8 (4822) 45-37-10",
+    docs:["Паспорт родителя","Документы об инвалидности","СНИЛС","Свидетельство о рождении"],
+    points:[[56.8655,35.8907]]
+  },
+  {
+    id:"mse", name:"Бюро МСЭ (Склизкова 102)",
+    steps:["Собрать направление и выписки","Записаться на комиссию","Пройти МСЭ","Получить справку и ИПРА"],
+    where:"ФКУ «Главное бюро МСЭ по Тверской области»",
+    addr:"г. Тверь, ул. Склизкова, д. 102",
+    phone:"8 (4822) 42-88-80",
+    docs:["Направление","Выписки и заключения врачей","Паспорт/свидетельство о рождении","СНИЛС"],
+    points:[[56.8460,35.8900]]
+  },
+  {
+    id:"mfc", name:"МФЦ (Трёхсвятская 28)",
+    steps:["Записаться в МФЦ","Взять паспорт, свидетельство о рождении, СНИЛС","Уточнить перечень региональных льгот","Подать заявление"],
+    where:"МФЦ Тверской области (единый контакт-центр)",
+    addr:"г. Тверь, ул. Трёхсвятская, д. 28",
+    phone:"8 (4822) 34-00-00",
+    docs:["Паспорт родителя","Свидетельство о рождении","СНИЛС","Документы об инвалидности (при наличии)"],
+    points:[[56.8598,35.9116]]
+  },
+  {
+    id:"teremok", name:"Дом ребёнка «Теремок» (пр-т Победы 80)",
+    steps:["Позвонить и уточнить запись","Взять документы на ребёнка","Пройти консультацию","Согласовать сопровождение"],
+    where:"ГКУЗ Тверской области «Дом ребёнка „Теремок“»",
+    addr:"170037, г. Тверь, проспект Победы, д. 80",
+    phone:"8 (4822) 32-79-60",
+    docs:["Свидетельство о рождении","СНИЛС","Медицинские выписки","Паспорт родителя"],
+    points:[[56.8438,35.8583]]
+  },
+  {
+    id:"nko", name:"НКО: фонд «Мама» (Тверь)",
+    steps:["Найти организацию в соцсетях","Написать или позвонить","Уточнить, какая помощь доступна","Договориться о встрече"],
+    where:"Тверской благотворительный фонд «Мама»",
+    addr:"г. Тверь, vk.com/bfmama (деятельность на базе Центра образования № 56)",
+    phone:"—",
+    docs:["Документы об инвалидности","Выписки","Паспорт родителя"],
+    points:[[56.8587,35.9176]]
+  },
+  {
+    id:"tver_region", name:"Реабилитация в области (Торжок, ул. Мира 106)",
+    steps:["Позвонить и уточнить запись","Подготовить документы","Пройти консультацию","Согласовать курс"],
+    where:"ГБУ «Реабилитационный центр» г. Торжок",
+    addr:"172008, Тверская область, г. Торжок, ул. Мира, д. 106",
+    phone:"8 (48251) 9-21-41",
+    docs:["Справка об инвалидности","ИПРА","Медицинские выписки","Паспорт родителя"],
+    points:[[57.0430,34.9580]]
+  }
+];
+
+const map = L.map('map').setView([56.8587, 35.9176], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+let layer = L.layerGroup().addTo(map);
+
+const sel = document.getElementById('service');
+SERVICES.forEach((s,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=s.name; sel.appendChild(o); });
+
+function renderService(){
+  const s = SERVICES[sel.value];
+  document.getElementById('steps').innerHTML = s.steps.map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('where').innerHTML =
+    `<b>${s.where}</b><br>Адрес: ${s.addr}${s.phone !== '—' ? '<br>Телефон: ' + s.phone : ''}`;
+  document.getElementById('docs').innerHTML = s.docs.map(x=>`<li>${x}</li>`).join('');
+  layer.clearLayers();
+  s.points.forEach((p,i)=>{
+    L.marker(p).addTo(layer).bindPopup(`<b>${s.where}</b><br>${s.addr}<br>${s.phone !== '—' ? 'тел.: ' + s.phone : ''}`);
+  });
+  if(s.points.length) map.fitBounds(s.points, {padding:[40,40]});
+}
+renderService();
+</script>
+<script src="../script.js"></script>
+</body>
+</html>

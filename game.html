@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игра «Маршрут помощи» · Навигатор помощи · Тверь</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="kids kids-game">
+
+<header class="site">
+  <div class="container nav">
+    <a href="index.html" class="logo"><span class="logo-mark">🧭</span><span>Навигатор помощи</span></a>
+    <button class="burger" aria-label="Меню">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="care.html">Уход</a>
+      <a href="needs.html">Потребности</a>
+      <a href="organizations.html">Организации</a>
+      <a href="benefits.html">Льготы</a>
+      <a href="stories.html">Истории</a>
+      <a href="charity.html">Благотворительность</a>
+      <a href="faq.html">Вопросы</a>
+      <a href="game.html" class="active">Игра</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="doodle d1">🎮</span>
+  <span class="doodle d2">🧩</span>
+  <span class="doodle d3">💡</span>
+  <span class="doodle d4">🌟</span>
+  <span class="doodle d5">💛</span>
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / Игра</div>
+    <h1>Маршрут помощи</h1>
+    <p>Пройди путь семьи с ребёнком с ОВЗ: от первых вопросов до взрослой жизни. Здесь нет правильных или неправильных ответов — есть разные последствия.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="checklist" style="max-width:860px;margin:0 auto">
+      <div id="game-app"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div><b>Навигатор помощи семье с ребёнком с ОВЗ · Тверь</b><br>Учебный проект · 2025</div>
+    <div><a href="stories.html">Истории →</a> · <a href="faq.html">Вопросы →</a></div>
+  </div>
+</footer>
+
+<script>
+const STEPS = [
+  {id:"start",num:"01",title:"Первые вопросы",
+   situation:"Семья впервые слышит от врачей: «Нужно наблюдаться и заниматься». Пока нет точного диагноза, но уже понятно, что путь будет долгим. С чего начать?",
+   choices:[
+     {text:"Ждать, пока ситуация прояснится сама",comment:"Ожидание иногда кажется безопасным, но время — единственный ресурс, который не вернуть. При этом пауза тоже бывает нужна, чтобы собраться с силами."},
+     {text:"Искать специалистов и выстраивать план",comment:"План не гарантирует быстрых результатов, но даёт опору. Важно, чтобы рядом был хотя бы один специалист, которому семья доверяет."},
+     {text:"Сначала поговорить с другими родителями",comment:"Опыт других семей помогает понять, куда идти и чего ожидать. Сообщество часто экономит месяцы поисков."}
+   ]},
+  {id:"mrt",num:"02",title:"Обследование",
+   situation:"Чтобы пройти обследование бесплатно, нужно лечь в стационар на 21 день — в июле. По-другому в городе не делают. Семья решает, как поступить.",
+   choices:[
+     {text:"Лечь в стационар на 21 день",comment:"Формально бесплатно, но семья теряет лето и силы. Система работает — но иногда с абсурдом."},
+     {text:"Сделать обследование платно",comment:"Быстрее, но дорого. Не все семьи могут себе это позволить — и это тоже часть проблемы."},
+     {text:"Уточнить законный короткий путь",comment:"Право есть — важно знать, как его применить. НКО и юристы часто знают короткие маршруты."}
+   ]},
+  {id:"invalid",num:"03",title:"Оформление и очередь",
+   situation:"Нужно подтвердить статус и пройти врачей. В поликлинике очередь, а ребёнок устаёт и не сразу реагирует на обращение.",
+   choices:[
+     {text:"Молча ждать вместе со всеми",comment:"Молчание не отменяет очередь — оно забирает силы и время. Но и конфликт не всегда полезен."},
+     {text:"Вежливо напомнить о праве без очереди",comment:"Спокойно и твёрдо — работает лучше конфликта. Но каждый раз доказывать право тяжело."},
+     {text:"Попросить сотрудника поликлиники помочь",comment:"Один человек в системе, готовый помочь, меняет весь маршрут. Но не всегда такой человек находится."}
+   ]},
+  {id:"school",num:"04",title:"Школа и окружение",
+   situation:"Ребёнок идёт в школу. Другие дети смеются и показывают пальцем: «Смотрите, опять странный».",
+   choices:[
+     {text:"Промолчать и отойти",comment:"Молчаливое одобрение делает ребёнка невидимым и одиноким. Но вмешаться бывает страшно."},
+     {text:"Спокойно подойти и поддержать",comment:"Уважение начинается с простого принятия: «Мы разные, и это нормально»."},
+     {text:"Поговорить с классом о том, почему люди разные",comment:"Системная работа с классом меняет атмосферу для всех. Но требует времени и поддержки взрослых."}
+   ]},
+  {id:"adult",num:"05",title:"Взрослая жизнь",
+   situation:"Человеку уже 19. На приёме врач смотрит только на сопровождающего: «Пусть быстрее отвечает, у меня очередь!»",
+   choices:[
+     {text:"Говорить только с сопровождающим — так быстрее",comment:"Человек вырастает, но потребность в тактичном отношении остаётся. Быстро — не всегда правильно."},
+     {text:"Обращаться напрямую к человеку, дать время",comment:"Главное правило этикета: всегда обращайтесь напрямую к самому человеку."},
+     {text:"Попросить врача быть внимательнее",comment:"Иногда нужно напомнить о человеческом отношении — и это нормально."}
+   ]}
+];
+let g = { i:0, hist:[], chosen:null };
+const root = document.getElementById('game-app');
+
+function renderGame(){
+  if(g.i >= STEPS.length){ renderFinal(); return; }
+  const st = STEPS[g.i];
+  root.innerHTML = `
+    <div style="font-size:.82rem;font-weight:800;color:#2f5d8a;margin-bottom:8px">Этап ${g.i+1} из ${STEPS.length} · ${st.title}</div>
+    <h3 style="margin-bottom:10px">${st.num}. ${st.title}</h3>
+    <p style="color:#3d4a5c;margin-bottom:14px">${st.situation}</p>
+    <div id="g-choices" style="display:grid;gap:10px"></div>
+    <div id="g-feedback"></div>
+    <div id="g-nav" style="margin-top:14px"></div>
+  `;
+  const box = document.getElementById('g-choices');
+  st.choices.forEach((c,i)=>{
+    const b = document.createElement('button');
+    b.className = 'filter-btn';
+    b.style.textAlign = 'left';
+    b.style.padding = '14px 16px';
+    b.style.display = 'block';
+    b.style.width = '100%';
+    b.innerHTML = `${String.fromCharCode(65+i)}. ${c.text}`;
+    b.onclick = () => chooseGame(i);
+    box.appendChild(b);
+  });
+}
+
+function chooseGame(i){
+  if(g.chosen !== null) return;
+  g.chosen = i;
+  const st = STEPS[g.i], c = st.choices[i];
+  g.hist.push({step:st.title, choice:c.text});
+  document.querySelectorAll('#g-choices button').forEach(b=>b.disabled=true);
+  document.getElementById('g-feedback').innerHTML =
+    `<div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#fff8e1;border:2px dashed #2f5d8a">
+       <b style="display:block;margin-bottom:4px">Что происходит дальше</b>${c.comment}
+     </div>`;
+  document.getElementById('g-nav').innerHTML =
+    `<button class="btn btn-primary" id="g-next">Дальше →</button>`;
+  document.getElementById('g-next').onclick = ()=>{ g.i++; g.chosen=null; renderGame(); };
+}
+
+function renderFinal(){
+  const list = g.hist.map(h=>`<li><b>${h.step}:</b> ${h.choice}</li>`).join('');
+  root.innerHTML = `
+    <h3>Что получилось</h3>
+    <p style="color:#3d4a5c;margin:8px 0 12px">У каждого выбора были последствия — не всегда очевидные. Обсуди с классом: где было труднее всего выбрать? Что бы ты изменил?</p>
+    <ul style="margin:0 0 14px 18px;color:#2c3a4d">${list}</ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="restartGame()">Пройти ещё раз</button>
+      <a class="btn btn-ghost" href="benefits.html">Льготы и права →</a>
+    </div>
+  `;
+}
+function restartGame(){ g={i:0,hist:[],chosen:null}; renderGame(); }
+renderGame();
+</script>
+</body>
+</html>

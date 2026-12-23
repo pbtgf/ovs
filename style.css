@@ -473,3 +473,18 @@ body.kids-video .doodle.d5{top:60%;left:4%;color:#e07a5f;animation-delay:.9s}
   body.kids .page-head h1{font-size:1.7rem}
   body.kids .benefit-row{grid-template-columns:1fr}
 }
+
+/* ===== Игра и инструменты ===== */
+body.kids-game .doodle.d1{top:18px;left:7%;color:#ffd166}
+body.kids-game .doodle.d2{top:48px;right:8%;color:#ffb3c1;animation-delay:.6s}
+body.kids-game .doodle.d3{bottom:10px;left:40%;color:#a8d5ff;animation-delay:1s}
+body.kids-game .doodle.d4{top:70%;right:5%;color:#2a9d8f;animation-delay:.3s}
+body.kids-game .doodle.d5{top:58%;left:4%;color:#e07a5f;animation-delay:.9s}
+
+/* Кнопка-выбор в игре */
+#game-app .filter-btn:disabled{opacity:1;cursor:default}
+#game-app .filter-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #1b2a41}
+
+/* details в историях */
+body.kids .story details summary{outline:none}
+body.kids .story details[open] summary{margin-bottom:6px}
