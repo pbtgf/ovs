@@ -488,3 +488,106 @@ body.kids-game .doodle.d5{top:58%;left:4%;color:#e07a5f;animation-delay:.9s}
 /* details в историях */
 body.kids .story details summary{outline:none}
 body.kids .story details[open] summary{margin-bottom:6px}
+
+
+
+
+/* ===== Шапка: меню в 2 строки, не выходит за пунктир ===== */
+body.kids header.site{
+  position:sticky;
+  top:0;
+  z-index:60;
+  padding-bottom:6px;          /* место под пунктир */
+  overflow:visible;
+}
+body.kids .nav{
+  min-height:72px;
+  height:auto;
+  padding:6px 0 4px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:nowrap;            /* шапка не разъезжается */
+}
+body.kids .nav-links{
+  display:flex;
+  flex-wrap:wrap;              /* меню переносится на 2 строки */
+  justify-content:flex-end;
+  align-content:center;
+  gap:4px 6px;
+  max-width:calc(100% - 220px);/* оставляем место логотипу */
+  max-height:56px;             /* 2 строки, не больше */
+  overflow:hidden;             /* ничего не вылезает за шапку */
+}
+body.kids .nav-links a{
+  padding:4px 9px;
+  font-size:.82rem;
+  line-height:1.15;
+  white-space:nowrap;
+}
+@media(max-width:1200px){
+  body.kids .nav-links a{font-size:.78rem;padding:4px 7px}
+}
+@media(max-width:1000px){
+  body.kids .nav-links a{font-size:.74rem;padding:3px 6px}
+}
+
+/* Пунктир под шапкой не перекрывается */
+body.kids header.site::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-4px;
+  height:4px;
+  background:repeating-linear-gradient(90deg,#e07a5f 0 10px, transparent 10px 20px);
+  pointer-events:none;
+}
+
+/* Мобильное меню — выпадающее, как было */
+@media(max-width:900px){
+  body.kids .nav-links{
+    position:fixed;
+    inset:72px 0 auto 0;
+    background:#fffdf5;
+    flex-direction:column;
+    flex-wrap:nowrap;
+    padding:16px;
+    gap:6px;
+    border-bottom:4px dashed #e07a5f;
+    transform:translateY(-140%);
+    transition:transform .25s ease;
+    box-shadow:0 12px 30px rgba(27,42,65,.12);
+    max-height:calc(100vh - 72px);
+    overflow:auto;
+    max-width:none;
+  }
+  body.kids .nav-links.open{transform:translateY(0)}
+  body.kids .burger{display:block}
+}
+
+/* ===== Починка блоков benefit-row (не трогает меню) ===== */
+body.kids .benefit-row{
+  display:block !important;              /* одна колонка: заголовок сверху, текст снизу */
+  padding:20px 22px 18px !important;
+  margin-bottom:16px;
+}
+body.kids .benefit-row .b-title{
+  display:inline-block !important;
+  width:auto !important;
+  max-width:100% !important;
+  margin:0 0 10px 0 !important;
+  white-space:normal !important;
+  line-height:1.25 !important;
+}
+body.kids .benefit-row p{
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 !important;
+}
+body.kids .benefit-row p + p{
+  margin-top:8px !important;             /* абзацы внутри одного блока не слипаются */
+}
+body.kids .benefit-row ul{
+  margin:8px 0 0 18px !important;
+}
