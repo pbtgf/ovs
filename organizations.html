@@ -14,17 +14,23 @@
     <a href="index.html" class="logo"><span class="logo-mark">🧭</span><span>Навигатор помощи</span></a>
     <button class="burger" aria-label="Меню">☰</button>
     <nav class="nav-links">
-      <a href="index.html">Главная</a>
-      <a href="care.html">Уход</a>
+  <a href="index.html">Главная</a>
+  <a href="care.html">Уход</a>
+  <a href="organizations.html" class="active">Организации</a>
+  <a href="benefits.html">Льготы</a>
+  <div class="nav-more">
+    <button class="more-btn" type="button" aria-haspopup="true" aria-expanded="false">Ещё ▾</button>
+    <div class="more-menu">
+      <a href="ethics.html">Этика</a>
       <a href="needs.html">Потребности</a>
-      <a href="organizations.html" class="active">Организации</a>
-      <a href="benefits.html">Льготы</a>
       <a href="stories.html">Истории</a>
       <a href="charity.html">Благотворительность</a>
       <a href="faq.html">Вопросы</a>
       <a href="game.html">Игра</a>
-    </nav>
+    </div>
   </div>
+</nav>
+</div>
 </header>
 
 <div class="page-head">
@@ -265,6 +271,17 @@
       </article>
 
     </div>
+
+    <!-- Сноски «Образование»: показываются только при выборе фильтра «Образование» -->
+    <div id="eduNotes" style="display:none;margin-top:22px">
+      <div class="benefit-row">
+        <div class="b-title">Как выбрать между обычной и коррекционной школой?</div>
+        <p><b>Инклюзия в обычной школе рядом с домом</b> — подходит, если ребёнок готов учиться в коллективе сверстников при поддержке логопеда, психолога или тьютора. По закону отказать в приёме по месту жительства школа не может.</p>
+        <p><b>Коррекционная школа</b> — даёт более мягкий темп обучения, маленькие классы (до 8–12 человек) и ежедневную работу узких специалистов (дефектологов, тифло- и сурдопедагогов).</p>
+        <p><b>Решение всегда за родителями</b>: заключение ПМПК носит рекомендательный характер для родителей, но обязательно для исполнения образовательной организацией, если вы принесли его в школу или сад.</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -291,7 +308,7 @@
 
 <footer>
   <div class="container footer-grid">
-    <div><b>Навигатор помощи семье с ребёнком с ОВЗ · Тверь</b><br>Учебный проект · 2025</div>
+    <div><b>Навигатор помощи семье с ребёнком с ОВЗ · Тверь</b><br>Учебный проект · <span class="year"></span></div>
     <div><a href="benefits.html">Льготы и права →</a> · <a href="faq.html">Частые вопросы →</a></div>
   </div>
 </footer>
